@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/jpeg" href="logoMM.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salón M&amp;M | Mujer Magnífica</title>
+    <!-- Si tu imagen del logo es .png, cambia logo-mm.jpg por logo-mm.png -->
+    <link rel="icon" type="image/jpeg" href="logo-mm.jpeg">
+
+    <style>
+        /* Configuración general y paleta armonizada con el logo */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fbf2ec;
+            color: #3b2b27;
+            line-height: 1.6;
+        }
+
+        /* Encabezado y Logo */
+        header {
+            background: linear-gradient(135deg, #2d1f1d 0%, #4a312c 100%);
+            color: #fbf2ec;
+            text-align: center;
+            padding: 2.2rem 1rem;
+        }
+
+        .logo-salon {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #d48c7e;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-salon:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            color: #e6a89a;
+            font-size: 2.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            color: #f5e6df;
+            font-size: 1.05rem;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background-color: #3b2b27;
+            text-align: center;
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        nav a {
+            color: #fbf2ec;
+            text-decoration: none;
+            margin: 0 0.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #e6a89a;
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #3b2b27 0%, #5c3d36 100%);
+            color: #fbf2ec;
+            text-align: center;
+            padding: 3.2rem 1.5rem;
+            border-bottom: 3px solid #d48c7e;
+        }
+
+        .hero h2 {
+            color: #fbf2ec;
+            border: none;
+            font-size: 1.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 1.5rem auto;
+            color: #f5e6df;
+            font-size: 1.05rem;
+        }
+
+        /* Contenedor y Secciones */
+        main {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background-color: #ffffff;
+            color: #3b2b27;
+            border: 1px solid #f0dfd6;
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 3px 10px rgba(59, 43, 39, 0.05);
+        }
+
+        h2 {
+            color: #3b2b27;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.35rem;
+            border-bottom: 2px solid #d48c7e;
+            display: inline-block;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+        }
+
+        ul {
+            padding-left: 1.2rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cuadrícula y Tarjetas de Servicios */
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .tarjeta {
+            background-color: #fffaf7;
+            color: #3b2b27;
+            border: 1px solid #f0dfd6;
+            border-left: 4px solid #d48c7e;
+            border-radius: 8px;
+            padding: 1.1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(59, 43, 39, 0.09);
+        }
+
+        .tarjeta h3 {
+            color: #3b2b27;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Formulario de Citas */
+        .form-cita {
+            display: grid;
+            gap: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #3b2b27;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid #dec7bc;
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: #fffaf7;
+            color: #3b2b27;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            outline: none;
+            border-color: #d48c7e;
+        }
+
+        .acciones-cita {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        /* Botones */
+        .btn-dorado {
+            display: inline-block;
+            background-color: #c98a7c;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.75rem 1.4rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-dorado:hover {
+            background-color: #b07265;
+        }
+
+        .btn-secundario {
+            display: inline-block;
+            background-color: #3b2b27;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.75rem 1.4rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secundario:hover {
+            background-color: #563f39;
+        }
+
+        .aviso-cita {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            background-color: #fff6f3;
+            border-left: 4px solid #c98a7c;
+            color: #3b2b27;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Estado Abierto / Cerrado */
+        .estado-salon {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .abierto {
+            background-color: #e6f7ed;
+            color: #137333;
+            border: 1px solid #137333;
+        }
+
+        .cerrado {
+            background-color: #fce8e6;
+            color: #c5221f;
+            border: 1px solid #c5221f;
+        }
+
+        /* Preguntas Frecuentes (Acordeón) */
+        .faq-item {
+            border-bottom: 1px solid #f0dfd6;
+            padding: 0.7rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-pregunta {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #3b2b27;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.4rem 0;
+        }
+
+        .faq-pregunta:hover {
+            color: #b07265;
+        }
+
+        .faq-respuesta {
+            display: none;
+            padding-top: 0.5rem;
+            color: #5c4640;
+        }
+
+        .faq-item.activa .faq-respuesta {
+            display: block;
+        }
+
+        /* Enlaces de Redes Sociales */
+        .lista-redes {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .lista-redes a {
+            display: inline-block;
+            background-color: #fffaf7;
+            color: #3b2b27;
+            border: 1px solid #d48c7e;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .lista-redes a:hover {
+            background-color: #d48c7e;
+            color: #ffffff;
+        }
+
+        /* Botón Flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: #ffffff;
+            padding: 0.85rem 1.25rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            z-index: 1000;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebe5d;
+            transform: scale(1.04);
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #2d1f1d;
+            color: #fbf2ec;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn-arriba {
+            display: inline-block;
+            margin-top: 0.6rem;
+            color: #e6a89a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-arriba:hover {
+            text-decoration: underline;
+        }
+
+        /* Adaptación para celulares */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.9rem;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 0.25rem 0.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 1.3rem;
+            }
+
+            .whatsapp-float {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <header>
+        <!-- Si tu imagen del logo es .png, cambia logo-mm.jpg por logo-mm.png -->
+        <img src="logo-mm.jpeg" alt="Logo Salón M&amp;M - Mujer Magnífica" class="logo-salon">
+        <h1>Salón M&amp;M</h1>
+        <p>Tu estilo, tu brillo y la mejor atención en un solo lugar</p>
+        <img src="logoMM.jpg" alt="Logo Salón M&amp;M - Mujer Magnífica" class="logo-salon">
+    </header>
+
+    <nav>
+        <a href="#buen-servicio">Buen Servicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#citas">Agendar Cita</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#redes-sociales">Redes Sociales</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Realza tu belleza con atención personalizada</h2>
+        <p>Especialistas en cuidado capilar, colorimetría y estética en Sabana Perdida. Agenda tu espacio hoy mismo y disfruta de un servicio de primera.</p>
+        <a href="#citas" class="btn-dorado">Reservar mi cita ahora</a>
+    </section>
+
+    <main>
+        <section id="buen-servicio">
+            <h2>Compromiso con el Buen Servicio</h2>
+            <p>En <strong>Salón M&amp;M</strong> cada visita importa. Nos enfocamos en ofrecer un trato cercano, puntual, higiénico y profesional para que te sientas cómoda y segura desde que llegas hasta que sales.</p>
+            <p>Cuidamos cada detalle del proceso y usamos productos seleccionados para cuidar la salud de tu cabello, manos y piel, brindando resultados duraderos sin prisas ni descuidos.</p>
+        </section>
+
+        <section id="servicios">
+            <h2>Nuestros Servicios</h2>
+            <div class="grid-servicios">
+                <div class="tarjeta">
+                    <h3>Lavado, Blower y Secado</h3>
+                    <p>Acabado limpio, con brillo y movimiento natural.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tintes y Colorimetría</h3>
+                    <p>Tonos definidos y mechas cuidando la salud del cabello.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Tratamientos Capilares</h3>
+                    <p>Hidratación profunda, queratina y reparación intensiva.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Corte y Peinado</h3>
+                    <p>Estilos adaptados a tu rostro y a cada ocasión.</p>
+                </div>
+                <div class="tarjeta">
+                    <h3>Manicura y Pedicura</h3>
+                    <p>Cuidado completo para manos y pies con buen acabado.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="citas">
+            <h2>Agendar Cita</h2>
+            <p>Completa tus datos o comunícate directamente al <strong>809-376-8140</strong>.</p>
+
+            <form class="form-cita" onsubmit="enviarCitaWhatsApp(event)">
+                <div class="campo">
+                    <label for="nombre">Tu nombre</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. María Pérez">
+                </div>
+
+                <div class="campo">
+                    <label for="servicio-elegido">Servicio deseado</label>
+                    <select id="servicio-elegido" name="servicio">
+                        <option value="Lavado, blower y secado">Lavado, blower y secado</option>
+                        <option value="Tintes y colorimetría">Tintes y colorimetría</option>
+                        <option value="Tratamientos capilares">Tratamientos capilares</option>
+                        <option value="Corte y peinado">Corte y peinado</option>
+                        <option value="Manicura y pedicura">Manicura y pedicura</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">Fecha preferida</label>
+                    <input type="date" id="fecha" name="fecha" required>
+                </div>
+
+                <div class="campo">
+                    <label for="hora">Hora preferida</label>
+                    <select id="hora" name="hora" required>
+                        <option value="9:00 a. m.">9:00 a. m.</option>
+                        <option value="10:30 a. m.">10:30 a. m.</option>
+                        <option value="12:00 p. m.">12:00 p. m.</option>
+                        <option value="2:00 p. m.">2:00 p. m.</option>
+                        <option value="3:30 p. m.">3:30 p. m.</option>
+                        <option value="5:00 p. m.">5:00 p. m.</option>
+                    </select>
+                </div>
+
+                <div class="acciones-cita">
+                    <button type="submit" class="btn-dorado">Solicitar por WhatsApp</button>
+                    <a href="tel:8093768140" class="btn-secundario">Llamar al 809-376-8140</a>
+                </div>
+            </form>
+
+            <div id="aviso-cita" class="aviso-cita" role="status" aria-live="polite"></div>
+        </section>
+
+        <section id="ubicacion">
+            <h2>Ubicación y Horario</h2>
+            <div id="estado-horario" class="estado-salon"></div>
+            <p><strong>Dirección:</strong> Sabana Perdida, Marañón 2, Calle Antonio Guzmán, casa número 8.</p>
+            <p><strong>Horario:</strong> Lunes a Sábado de 8:30 a. m. a 7:00 p. m. | Domingos de 9:00 a. m. a 2:00 p. m.</p>
+            <a href="https://www.google.com/maps?q=18.547733170843504,-69.87475300806048" target="_blank" rel="noopener noreferrer" class="btn-dorado">Ver en Google Maps</a>
+        </section>
+
+        <section id="faq">
+            <h2>Preguntas Frecuentes</h2>
+
+            <div class="faq-item">
+                <button type="button" class="faq-pregunta" onclick="toggleFaq(this)">
+                    <span>¿Atienden sin cita previa?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-respuesta">
+                    <p>Sí, recibimos clientes por orden de llegada según disponibilidad, pero agendar por WhatsApp o teléfono te garantiza atención puntual sin esperas.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-pregunta" onclick="toggleFaq(this)">
+                    <span>¿Qué métodos de pago aceptan?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-respuesta">
+                    <p>Aceptamos efectivo y transferencias bancarias al instante.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button type="button" class="faq-pregunta" onclick="toggleFaq(this)">
+                    <span>¿Cómo confirmo mi cita?</span>
+                    <span>+</span>
+                </button>
+                <div class="faq-respuesta">
+                    <p>Al llenar el formulario o escribir al 809-376-8140, te confirmamos la disponibilidad de hora de inmediato.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="redes-sociales">
+            <h2>Redes Sociales</h2>
+            <p>Síguenos para ver trabajos recientes, promociones y novedades:</p>
+            <ul class="lista-redes">
+                <li><a href="https://www.instagram.com/luna290782?utm_source=qr&jplx=Ym5pcDZiZGowcTZh" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="https://www.facebook.com/share/1AH5J2MCpw/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                <li><a href="https://wa.me/18093768140" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Salón M&amp;M — Sabana Perdida, Marañón 2, Calle Antonio Guzmán #8.</p>
+        <a href="#top" class="btn-arriba">Volver arriba</a>
+    </footer>
+
+    <a href="https://wa.me/18093768140" target="_blank" rel="noopener noreferrer" class="whatsapp-float">WhatsApp</a>
+
+    <script>
+        // 1. Actualizar indicador de Abierto / Cerrado según día y hora
+        function actualizarEstadoSalon() {
+            const ahora = new Date();
+            const dia = ahora.getDay(); // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+            const hora = ahora.getHours() + ahora.getMinutes() / 60;
+            const cajaEstado = document.getElementById("estado-horario");
+
+            if (!cajaEstado) return;
+
+            let estaAbierto = false;
+
+            if (dia >= 1 && dia <= 6) {
+                // Lunes a Sábado: 8:30 a. m. (8.5) a 7:00 p. m. (19.0)
+                estaAbierto = hora >= 8.5 && hora < 19;
+            } else if (dia === 0) {
+                // Domingo: 9:00 a. m. (9.0) a 2:00 p. m. (14.0)
+                estaAbierto = hora >= 9 && hora < 14;
+            }
+
+            if (estaAbierto) {
+                cajaEstado.textContent = "● Abierto ahora";
+                cajaEstado.className = "estado-salon abierto";
+            } else {
+                cajaEstado.textContent = "● Cerrado en este momento";
+                cajaEstado.className = "estado-salon cerrado";
+            }
+        }
+
+        // 2. Bloquear fechas anteriores a hoy en el selector de fecha
+        const inputFecha = document.getElementById("fecha");
+        if (inputFecha) {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, "0");
+            const dd = String(hoy.getDate()).padStart(2, "0");
+            inputFecha.setAttribute("min", `${yyyy}-${mm}-${dd}`);
+        }
+// 3. Formatear fecha YYYY-MM-DD a español legible
+        function formatearFechaES(fechaTexto) {
+            if (!fechaTexto) return "";
+            const partes = fechaTexto.split("-");
+            if (partes.length !== 3) return fechaTexto;
+            const fechaObj = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+            return fechaObj.toLocaleDateString("es-DO", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+        }
+
+        // 4. Enviar cita formateada a WhatsApp y mostrar aviso en pantalla
+        function enviarCitaWhatsApp(event) {
+            event.preventDefault();
+
+            const nombre = document.getElementById("nombre").value.trim();
+            const servicio = document.getElementById("servicio-elegido").value;
+            const fechaRaw = document.getElementById("fecha").value;
+            const hora = document.getElementById("hora").value;
+            const aviso = document.getElementById("aviso-cita");
+
+            if (!nombre || !fechaRaw) return;
+
+            const fechaLegible = formatearFechaES(fechaRaw);
+            const texto = `Hola Salón M&M, soy ${nombre}. Quisiera agendar una cita para ${servicio} el ${fechaLegible} a las ${hora}.`;
+            const url = `https://wa.me/18093768140?text=${encodeURIComponent(texto)}`;
+
+            if (aviso) {
+                aviso.style.display = "block";
+                aviso.textContent = `Listo: se abrió WhatsApp con tu solicitud para ${servicio} el ${fechaLegible} a las ${hora} (809-376-8140). Si no se abrió, puedes llamar al 809-376-8140.`;
+            }
+
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // 5. Abrir y cerrar preguntas frecuentes
+        function toggleFaq(boton) {
+            const item = boton.parentElement;
+            item.classList.toggle("activa");
+            const simbolo = boton.querySelector("span:last-child");
+            simbolo.textContent = item.classList.contains("activa") ? "−" : "+";
+        }
+
+        // Ejecutar al cargar la página
+        actualizarEstadoSalon();
+    </script>
+</body>
+</html>
